@@ -389,7 +389,7 @@ var CY_ORDER = [52, 12, 4, 2, 1];
 var MKN = { kr: '국내', us: '미국' };
 var CTRY = { BCE: '캐나다' }; // 미국 상장이지만 회사 나라가 다른 종목(11/18 144방 새 눈 · 세금 15% = 한-캐나다 조약 · /14 원고)
 var TAXP = { kr: '15.4%', kr_해외: '15.4%', kr_일부비과세: '15.4%', us: '15%' };
-var FLN = { 변동큼: '분배금(ETF가 주는 돈)과 주가가 크게 움직일 수 있어요', 주배당: '매주 받는 돈을 달별로 묶어 보여요', 세금넉넉: '세금은 15.4%를 다 뗀 값이고, 실제 세금은 더 적을 수 있어요', 일부비과세: '일부 비과세 배당이 섞여 있을 수 있어요' };
+var FLN = { 변동큼: 'ETF가 주는 분배금과 주가가 크게 움직일 수 있어요', 주배당: '매주 받는 돈을 달별로 묶어 보여요', 세금넉넉: '세금은 15.4%를 다 뗀 값이고, 실제 세금은 더 적을 수 있어요', 일부비과세: '일부 비과세 배당이 섞여 있을 수 있어요' };
 var OVER_TXT = '세전 1년 배당이 2천만원을 넘어요. 이자·배당 같은 금융소득이 2천만원을 넘으면 다른 소득과 합쳐 세금을 매기는 종합과세 대상이 될 수 있어요. 이 계산기는 그 세금을 계산하지 않아요.';
 var DEF_AMT = 10000000, DEF_SH = 100, DEF_GOAL = 300000;
 var EX_KEYS = ['BCE', 'T', 'JNJ'];
@@ -401,7 +401,7 @@ var YEARS = [1, 3, 5, 10, 15, 20, 30];
 var GOLD = '#F5C542';
 var DRIP_WARN_VOL = '이 종목은 분배금을 주면서 주가가 내려간 적이 있어요. 아래 숫자는 넣은 가정대로 계산한 값이라 실제보다 크게 나올 수 있어요.';
 var DRIP_NEED_PG = '배당률이 20%가 넘는 종목은 이 배당률이 몇 년씩 이어진다고 보기 어려워서 재투자 계산을 하지 않아요. 위 카드의 1년 금액을 봐 주세요. "가정 바꾸기"에서 배당률을 20보다 낮게 넣으면 계산해요.';
-var CC_TXT = '분배금(ETF가 주는 돈)이 높아도 주가가 내려가면 원금이 줄 수 있어요.';
+var CC_TXT = 'ETF가 주는 분배금이 높아도 주가가 내려가면 원금이 줄 수 있어요.';
 var GAUGE_NOTE = '이 계산기에 담은 배당만 더한 값이에요. 예금 이자와 다른 계좌 배당도 합쳐서 2,000만원을 넘는지 봐야 해요. ISA·연금계좌 안의 배당은 이 기준에서 빠져요.';
 var LINK_NOTE = '링크로 받은 계산이에요. 여기서 고쳐도 내 저장 값은 그대로예요.';
 var COPY_OK = '링크를 복사했어요. 카톡이나 메모에 붙여 넣으면 다른 기기에서도 그대로 열려요.';
@@ -412,8 +412,8 @@ var R = '#bdgj4-root.bdgj4-root';
 function X(sel, body){ return sel.split(',').map(function(s){ return R + ' ' + s.trim(); }).join(',') + '{' + body + '}'; }
 // 폭 클래스가 붙은 뿌리 밑 (w = 'bdgj4-w2' 또는 'bdgj4-w3')
 function XW(w, sel, body){ return sel.split(',').map(function(s){ return R + '.' + w + ' ' + s.trim(); }).join(',') + '{' + body + '}'; }
-var FONT_NUM = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
-var FONT_BODY = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
+var FONT_NUM = '"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
+var FONT_BODY = '"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
 
 var TITLES = ['배당금 계산기', '월배당 계산기, 내 배당 달력 만들기', '담은 종목', '내 배당 달력', '섹터(업종)별 금액과 비중'];
 var FONT_TXT = (function(){ var s = '0123456789,.%-~ 억만원월' + TITLES.join(''), o = '', i; for (i = 0; i < s.length; i++) { if (o.indexOf(s.charAt(i)) < 0) { o += s.charAt(i); } } return o; })();
@@ -421,7 +421,7 @@ var FONT_TXT = (function(){ var s = '0123456789,.%-~ 억만원월' + TITLES.join
 var W2 = 'bdgj4-w2', W3 = 'bdgj4-w3';
 var CSS = [
   // 뿌리·리셋
-  R + '{--bd-ink:#0D1220;--bd-panel:#EEF2F7;--bd-paper:#fff;--bd-gold:#F5C542;--bd-blue:#1F5FBF;--bd-blue-t:#DCE8FB;--bd-mute:#4F5E70;--bd-mute-n:#8AA0B6;--bd-line:#D3DBE6;--bd-line-n:#34425A;--bd-edge:#7C8A9C;--bd-track:#DDE4EE;--bd-num:' + FONT_NUM + ';--bd-body:' + FONT_BODY + ';max-width:1100px;margin:24px auto;padding:20px 14px 14px;background:var(--bd-panel);color:var(--bd-ink);font:400 16px/1.6 var(--bd-body);border:0;border-radius:16px;box-sizing:border-box;word-break:keep-all;overflow-wrap:break-word;text-align:left;-webkit-text-size-adjust:100%;}',
+  R + '{--bd-ink:#0D1220;--bd-panel:#F4F6F9;--bd-paper:#fff;--bd-gold:#F5C542;--bd-blue:#1F5FBF;--bd-blue-t:#DCE8FB;--bd-mute:#4F5E70;--bd-mute-n:#8AA0B6;--bd-line:#D3DBE6;--bd-line-n:#34425A;--bd-edge:#7C8A9C;--bd-track:#DDE4EE;--bd-num:' + FONT_NUM + ';--bd-body:' + FONT_BODY + ';max-width:1100px;margin:24px auto;padding:20px 14px 14px;background:#fff;color:var(--bd-ink);font:400 16px/1.6 var(--bd-body);border:1px solid var(--bd-line);border-radius:8px;box-sizing:border-box;word-break:keep-all;overflow-wrap:break-word;text-align:left;-webkit-text-size-adjust:100%;}',
   X('*', 'box-sizing:border-box;font-family:inherit;letter-spacing:normal;text-shadow:none;-webkit-tap-highlight-color:transparent;'),
   X('h2,h3,p,label,summary,details,button,input,a', 'margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-transform:none;text-indent:0;float:none;width:auto;max-width:none;min-width:0;-webkit-appearance:none;appearance:none;'),
   X('h2::before,h2::after,h3::before,h3::after', 'content:none;display:none;'),
@@ -430,17 +430,18 @@ var CSS = [
   X(':focus-visible', 'outline:3px solid #1F5FBF;outline-offset:2px;'),
   X('.bdgj4-band :focus-visible,.bdgj4-cards :focus-visible', 'outline-color:#F5C542;'),
   // 제목·글
-  X('.bdgj4-h', 'font:900 30px/1.2 var(--bd-num);letter-spacing:-.02em;margin:0 0 12px;'),
+  X('.bdgj4-h', 'font:700 28px/1.25 var(--bd-num);letter-spacing:-.02em;margin:0 0 12px;'),
   R + '[data-site] .bdgj4-h{display:none;}',
-  X('.bdgj4-h2', 'font:900 24px/1.25 var(--bd-num);letter-spacing:-.015em;margin:0 0 8px;'),
+  X('.bdgj4-h2', 'font:700 22px/1.3 var(--bd-num);letter-spacing:-.015em;margin:0 0 8px;'),
   X('.bdgj4-sec', 'margin:40px 0 0;padding:0;border:0;'),
   X('.bdgj4-lab', 'display:block;font-size:16px;font-weight:700;margin:14px 0 6px;'),
   X('.bdgj4-hint,.bdgj4-note', 'font-size:16px;line-height:1.5;color:var(--bd-mute);margin:6px 0 0;'),
-  X('.bdgj4-stale,.bdgj4-warn', 'font-size:16px;font-weight:500;color:#7A3E00;background:#FFF1CC;border:0;border-radius:10px;padding:10px 14px;margin:10px 0 0;'),
-  X('.bdgj4-lnk', 'font-size:16px;color:var(--bd-ink);background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0 0;box-shadow:inset 0 0 0 1px var(--bd-edge);'),
+  X('.bdgj4-stale,.bdgj4-warn', 'font-size:16px;font-weight:500;color:#7A3E00;background:#FFF1CC;border:0;border-radius:6px;padding:10px 14px;margin:10px 0 0;'),
+  X('.bdgj4-lnk', 'font-size:16px;color:var(--bd-ink);background:#fff;border-radius:6px;padding:10px 14px;margin:10px 0 0;box-shadow:inset 0 0 0 1px var(--bd-edge);'),
   X('.bdgj4-lnk .bdgj4-btns', 'margin-top:8px;'),
+  X('.bdgj4-stale', 'margin:0 0 16px;'), // 11/23 162방 새 눈: 맨 위 알림이 '종목 찾기'에 붙어 보임
   // 입력·찾기 목록
-  X('.bdgj4-inp', 'display:block;width:100%;height:52px;padding:0 14px;font-size:18px;font-weight:700;color:var(--bd-ink);background:#fff;border:1px solid var(--bd-edge);border-radius:10px;'),
+  X('.bdgj4-inp', 'display:block;width:100%;height:52px;padding:0 14px;font-size:18px;font-weight:700;color:var(--bd-ink);background:#fff;border:1px solid var(--bd-edge);border-radius:6px;'),
   X('.bdgj4-inp:focus', 'outline:3px solid #1F5FBF;outline-offset:1px;border-color:#0D1220;'),
   X('.bdgj4-inp::placeholder', 'color:var(--bd-mute);font-weight:400;'),
   X('.bdgj4-inp.bdgj4-sm', 'height:48px;font-size:16px;font-weight:500;'),
@@ -450,16 +451,16 @@ var CSS = [
   X('.bdgj4-vwrap', 'position:relative;'),
   X('.bdgj4-vwrap .bdgj4-inp', 'padding-right:46%;'),
   X('.bdgj4-vread', 'position:absolute;right:14px;top:0;height:52px;line-height:52px;max-width:44%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;color:var(--bd-mute);pointer-events:none;'),
-  X('.bdgj4-sug', 'position:absolute;left:0;right:0;top:100%;border:1px solid var(--bd-edge);border-radius:10px;margin-top:4px;background:#fff;box-shadow:0 12px 28px -8px rgba(13,18,32,.35);max-height:300px;overflow-y:auto;z-index:20;'),
+  X('.bdgj4-sug', 'position:absolute;left:0;right:0;top:100%;border:1px solid var(--bd-edge);border-radius:6px;margin-top:4px;background:#fff;box-shadow:0 12px 28px -8px rgba(13,18,32,.35);max-height:300px;overflow-y:auto;z-index:20;'),
   X('.bdgj4-sug button', 'display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;font-size:16px;border-bottom:1px solid var(--bd-line);cursor:pointer;'),
   X('.bdgj4-sug button:hover', 'background:var(--bd-panel);'),
-  X('.bdgj4-sug .bdgj4-sugnone', 'padding:11px 12px;color:#5B6B7D;'),
+  X('.bdgj4-sug .bdgj4-sugnone', 'padding:11px 12px;color:var(--bd-mute);'),
   // 첫 칸 틀 (폰 = 그냥 세로 · w2·w3 = 두 줄기는 맨 아래)
   X('.bdgj4-top', 'display:block;'),
   // 결과 카드 (30초 요약 꼴 · 위 4px 등급색 띠)
   X('.bdgj4-slot', 'position:relative;container-type:inline-size;margin:16px 0 0;'),
-  X('.bdgj4-slotin', 'position:relative;overflow:hidden;border-radius:12px;'),
-  X('.bdgj4-cards', '--bd-tc:#F5C542;display:block;margin:0;padding:14px 20px 14px;background:#0D1220;color:#fff;border-top:4px solid var(--bd-tc);border-radius:12px;'),
+  X('.bdgj4-slotin', 'position:relative;overflow:hidden;border-radius:6px;'),
+  X('.bdgj4-cards', '--bd-tc:#F5C542;display:block;margin:0;padding:14px 20px 14px;background:#0D1220;color:#fff;border-top:4px solid var(--bd-tc);border-radius:6px;'),
   X('.bdgj4-tier', 'font:800 16px/1.4 var(--bd-body);color:var(--bd-tc);margin:0 0 2px;'),
   X('.bdgj4-tk', 'display:block;'),
   X('.bdgj4-tk-nm', 'min-width:0;font-size:20px;font-weight:800;line-height:1.35;color:#fff;'),
@@ -467,23 +468,23 @@ var CSS = [
   X('.bdgj4-card', 'background:none;border:0;padding:0;margin:10px 0 0;'),
   X('.bdgj4-card-l', 'font-size:16px;font-weight:700;color:var(--bd-mute-n);flex:none;'),
   X('.bdgj4-money', 'white-space:nowrap;'),
-  X('.bdgj4-card-v', 'font:900 40px/1.15 var(--bd-num);font-size:clamp(40px,13cqi,56px);letter-spacing:-.01em;color:var(--bd-tc);font-variant-numeric:tabular-nums;min-height:1.15em;white-space:nowrap;'),
-  X('.bdgj4-card-v.bdgj4-long', 'font-size:32px;font-size:clamp(30px,10cqi,44px);'),
+  X('.bdgj4-card-v', 'font:700 32px/1.2 var(--bd-num);font-size:clamp(30px,9cqi,40px);letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums;min-height:1.15em;white-space:nowrap;'),
+  X('.bdgj4-card-v.bdgj4-long', 'font-size:28px;font-size:clamp(26px,8cqi,34px);'),
   X('.bdgj4-card.bdgj4-sub,.bdgj4-r3', 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0;padding:10px 0;border-top:1px solid var(--bd-line-n);'),
   X('.bdgj4-card:not(.bdgj4-sub)+.bdgj4-sub', 'margin-top:10px;'),
-  X('.bdgj4-card.bdgj4-sub .bdgj4-card-v', 'font:900 20px/1.3 var(--bd-num);color:#fff;text-align:right;min-height:0;flex:1 1 auto;min-width:0;max-width:100%;'),
+  X('.bdgj4-card.bdgj4-sub .bdgj4-card-v', 'font:700 20px/1.3 var(--bd-num);color:#fff;text-align:right;min-height:0;flex:1 1 auto;min-width:0;max-width:100%;'),
   X('.bdgj4-r3-l', 'font-size:16px;font-weight:700;color:var(--bd-mute-n);flex:none;'),
   X('.bdgj4-r3-v', 'font-size:16px;font-weight:700;color:#fff;text-align:right;flex:1 1 160px;min-width:0;'),
   X('.bdgj4-tk-ft', 'font-size:16px;line-height:1.55;color:var(--bd-mute-n);margin:0;padding:10px 0 0;border-top:1px solid var(--bd-line-n);'),
   X('.bdgj4-tk-ft + .bdgj4-tk-ft', 'border-top:0;padding-top:6px;'),
   X('.bdgj4-tk-ft a', 'color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;'),
-  X('.bdgj4-cc', 'margin:10px 0 0;padding:2px 0 2px 10px;border-left:3px solid #F5C542;color:#fff;font-size:16px;line-height:1.55;'),
+  X('.bdgj4-cc', 'margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--bd-line-n);color:#fff;font-size:16px;line-height:1.55;'),
   '@keyframes bdgj4-fade{from{opacity:0}to{opacity:1}}',
   X('.bdgj4-cards.bdgj4-go', 'animation:bdgj4-fade .2s ease-out both;'),
   '@media (prefers-reduced-motion:reduce){' + X('.bdgj4-cards.bdgj4-go', 'animation:none;') + '}',
   // 단추
   X('.bdgj4-btns', 'display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;'),
-  X('.bdgj4-btn', 'min-height:48px;padding:8px 16px;border-radius:10px;font-size:16px;font-weight:700;background:#fff;color:var(--bd-ink);box-shadow:inset 0 0 0 1px var(--bd-edge);cursor:pointer;transition:background-color .12s,color .12s;'),
+  X('.bdgj4-btn', 'min-height:48px;padding:8px 16px;border-radius:6px;font-size:16px;font-weight:700;background:#fff;color:var(--bd-ink);box-shadow:inset 0 0 0 1px var(--bd-edge);cursor:pointer;transition:background-color .12s,color .12s;'),
   X('.bdgj4-btn:active', 'transform:translateY(1px);'),
   X('.bdgj4-btn.bdgj4-pri', 'background:#0D1220;color:#fff;box-shadow:none;'),
   X('.bdgj4-btn.bdgj4-add', 'flex:1 1 160px;'),
@@ -503,22 +504,23 @@ var CSS = [
   X('.bdgj4-fx .bdgj4-inp', 'width:140px;flex:none;'),
   // 칩 (알약 = 여러 개 켜기)
   X('.bdgj4-chips', 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;'),
-  X('.bdgj4-chip', 'min-height:44px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:500;background:#fff;color:var(--bd-ink);box-shadow:inset 0 0 0 1px #C3CDDA;cursor:pointer;'),
+  X('.bdgj4-chip', 'min-height:44px;padding:0 14px;border-radius:6px;font-size:16px;font-weight:500;background:#fff;color:var(--bd-ink);box-shadow:inset 0 0 0 1px var(--bd-edge);cursor:pointer;'),
   X('.bdgj4-chip.bdgj4-on', 'background:#0D1220;color:#fff;box-shadow:none;'),
   // 맨 위 빠른 종목 칩 (폰 4개 · 넓은 화면 6개 + 더 보기) · 앞 점 = 등급색
   X('.bdgj4-pick', 'display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;'), // 11/18 144방: 블로그 글 안 폰 폭 310px(실측)에서 칩이 잘려 줄바꿈으로
   X('.bdgj4-pick .bdgj4-chip', 'flex:none;display:inline-flex;align-items:center;gap:5px;padding:0 9px;white-space:nowrap;'),
   X('.bdgj4-pick .bdgj4-p6,.bdgj4-pick .bdgj4-pmore', 'display:none;'),
+  X('.bdgj4-pick .bdgj4-dot', 'display:none;'), // 11/23 162방: 승자 칩 = 글자만(B) · 등급색은 결과 카드 띠·이름표에만
   X('.bdgj4-dot', 'display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(13,18,32,.25);vertical-align:middle;'),
   // 붙은 조각 (둘·셋 중 하나 고르기)
-  X('.bdgj4-seg', 'display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border-radius:12px;background:var(--bd-track);max-width:100%;'),
-  X('.bdgj4-seg .bdgj4-chip', 'min-height:42px;border-radius:9px;background:transparent;box-shadow:none;'),
+  X('.bdgj4-seg', 'display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border-radius:8px;background:var(--bd-track);max-width:100%;'),
+  X('.bdgj4-seg .bdgj4-chip', 'min-height:42px;border-radius:6px;background:transparent;box-shadow:none;'),
   X('.bdgj4-seg .bdgj4-chip.bdgj4-on', 'background:#0D1220;color:#fff;'),
   X('.bdgj4-tabs', 'display:flex;width:100%;margin:12px 0 0;'),
   X('.bdgj4-tabs .bdgj4-chip', 'flex:1 1 0;padding:0 4px;font-weight:700;white-space:nowrap;'),
   // 접는 칸·흰 칸
-  X('.bdgj4-box', 'background:#fff;border:0;border-radius:12px;padding:14px 16px;margin:12px 0 0;'),
-  X('.bdgj4-fold', 'padding:4px 16px;'),
+  X('.bdgj4-box', 'background:none;border:0;border-top:1px solid var(--bd-line);border-radius:0;padding:14px 0;margin:12px 0 0;'), // 11/23 162방: 상자 속 상자 3겹 → 줄로 나눔
+  X('.bdgj4-fold', 'padding:4px 0;'),
   X('.bdgj4-fold[open]', 'padding-bottom:16px;'),
   X('.bdgj4-box summary,.bdgj4-det summary', 'display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:16px;font-weight:700;cursor:pointer;list-style:none;'),
   X('.bdgj4-fold > summary', 'font-size:18px;'),
@@ -532,32 +534,32 @@ var CSS = [
   // 재투자
   X('.bdgj4-dlead', 'font-size:18px;font-weight:800;margin:4px 0 0;'),
   X('.bdgj4-dres', 'display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0 0;'),
-  X('.bdgj4-dcell', 'background:var(--bd-panel);border-radius:10px;padding:10px 14px;'),
+  X('.bdgj4-dcell', 'background:none;border-radius:0;padding:8px 0;border-bottom:1px solid var(--bd-line);'),
   X('.bdgj4-dcell span', 'display:block;color:var(--bd-mute);font-size:16px;'),
-  X('.bdgj4-dcell b', 'display:block;font:900 20px/1.35 var(--bd-num);font-variant-numeric:tabular-nums;'),
+  X('.bdgj4-dcell b', 'display:block;font:700 20px/1.35 var(--bd-num);font-variant-numeric:tabular-nums;'),
   X('.bdgj4-dttl', 'font-size:16px;font-weight:800;margin:14px 0 0;'),
   X('.bdgj4-gp', 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;'),
   // 종목 목록
-  X('.bdgj4-list', 'background:#fff;border-radius:12px;padding:0 12px;margin:10px 0 0;'),
+  X('.bdgj4-list', 'background:none;border-radius:0;padding:0;margin:10px 0 0;border-top:1px solid var(--bd-line);'),
   X('.bdgj4-it', 'position:relative;border-bottom:1px solid var(--bd-line);'),
   X('.bdgj4-it:last-child', 'border-bottom:0;'),
   X('.bdgj4-it-top', 'display:flex;align-items:flex-start;gap:8px;padding:8px 0 2px;cursor:pointer;'),
   X('.bdgj4-rk', 'flex:none;width:24px;text-align:right;color:var(--bd-mute);font-weight:500;font-variant-numeric:tabular-nums;line-height:28.8px;padding:7px 0;'),
   X('.bdgj4-nm', 'flex:1 1 auto;min-width:0;font-size:18px;font-weight:700;line-height:28.8px;padding:7px 0;'),
-  X('.bdgj4-rt', 'flex:none;min-width:62px;text-align:right;font:900 18px/28.8px var(--bd-num);font-variant-numeric:tabular-nums;padding:7px 0;white-space:nowrap;'),
+  X('.bdgj4-rt', 'flex:none;min-width:62px;text-align:right;font:700 18px/28.8px var(--bd-num);font-variant-numeric:tabular-nums;padding:7px 0;white-space:nowrap;'),
   X('.bdgj4-rt .bdgj4-dot', 'margin:0 6px 3px 0;'),
   X('.bdgj4-arw', 'position:absolute;right:4px;top:50%;margin-top:-8px;width:9px;height:9px;border-right:2px solid var(--bd-mute);border-bottom:2px solid var(--bd-mute);transform:rotate(45deg);'),
   X('.bdgj4-open .bdgj4-arw', 'transform:rotate(-135deg);'),
   X('.bdgj4-it-sub', 'position:relative;cursor:pointer;padding:0 28px 12px 32px;font-size:16px;color:var(--bd-mute);'),
-  X('.bdgj4-it-det', 'margin:0 0 12px;padding:12px 14px;background:var(--bd-panel);border-radius:10px;font-size:16px;'),
+  X('.bdgj4-it-det', 'margin:0 0 12px;padding:4px 0 0 32px;background:none;border-radius:0;font-size:16px;'),
   X('.bdgj4-it-det .bdgj4-btns', 'margin-top:8px;'),
   X('.bdgj4-kv', 'display:grid;grid-template-columns:minmax(80px,38%) minmax(0,1fr);column-gap:12px;padding:3px 0;'),
   X('.bdgj4-kv > span:first-child', 'color:var(--bd-mute);'),
   X('.bdgj4-kv > span:last-child', 'font-weight:700;'),
-  X('.bdgj4-it-det a:not(.bdgj4-btn)', 'color:var(--bd-blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;'),
+  X('.bdgj4-it-det a:not(.bdgj4-btn)', 'color:var(--bd-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;'),
   // 담은 종목
-  X('.bdgj4-bklist', 'background:#fff;border-radius:12px;padding:0 14px;margin:10px 0 0;'),
-  X('.bdgj4-bklist:empty', 'padding:0;'),
+  X('.bdgj4-bklist', 'background:none;border-radius:0;padding:0;margin:10px 0 0;border-top:1px solid var(--bd-line);'),
+  X('.bdgj4-bklist:empty', 'padding:0;border-top:0;'),
   X('.bdgj4-bk', 'border:0;border-radius:0;background:none;margin:0;padding:14px 0;border-bottom:1px solid var(--bd-line);'),
   X('.bdgj4-bk:last-child', 'border-bottom:0;'),
   X('.bdgj4-bk-top', 'display:flex;align-items:center;justify-content:space-between;gap:8px;'),
@@ -567,14 +569,14 @@ var CSS = [
   X('.bdgj4-bk-res', 'font-weight:800;margin:8px 0 0;font-variant-numeric:tabular-nums;'),
   // 달력 (칸이 곧 막대)
   X('.bdgj4-cal', 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0 0;'),
-  X('.bdgj4-cell', '--v:0%;display:block;min-width:0;min-height:108px;padding:8px 2px 8px 6px;border:0;border-radius:10px;text-align:left;font-size:16px;line-height:1.35;color:var(--bd-ink);background:#fff;background:linear-gradient(to top,var(--bd-blue-t) var(--v),#fff var(--v));cursor:pointer;'),
-  X('.bdgj4-cell b', 'display:block;font:900 16px/1.4 var(--bd-num);'),
+  X('.bdgj4-cell', '--v:0%;display:block;min-width:0;min-height:108px;padding:8px 2px 8px 6px;border:1px solid var(--bd-line);border-radius:6px;text-align:left;font-size:16px;line-height:1.35;color:var(--bd-ink);background:#fff;background:linear-gradient(to top,var(--bd-blue-t) var(--v),#fff var(--v));cursor:pointer;'),
+  X('.bdgj4-cell b', 'display:block;font:700 16px/1.4 var(--bd-num);'),
   X('.bdgj4-cell span,.bdgj4-void', 'display:block;color:var(--bd-mute);'),
-  X('.bdgj4-cell .bdgj4-amt', 'white-space:nowrap;display:block;font:900 16px/1.3 var(--bd-num);letter-spacing:-.7px;font-variant-numeric:tabular-nums;color:var(--bd-ink);'),
+  X('.bdgj4-cell .bdgj4-amt', 'white-space:nowrap;display:block;font:700 16px/1.3 var(--bd-num);letter-spacing:-.7px;font-variant-numeric:tabular-nums;color:var(--bd-ink);'),
   X('.bdgj4-cell.bdgj4-sel', 'background:#0D1220;color:#fff;'),
   X('.bdgj4-cell.bdgj4-sel span,.bdgj4-cell.bdgj4-sel .bdgj4-void', 'color:var(--bd-mute-n);'),
   X('.bdgj4-cell.bdgj4-sel span.bdgj4-amt', 'color:#F5C542;'),
-  X('.bdgj4-mdet', 'margin:8px 0 0;padding:12px 14px;border:0;border-radius:10px;background:#fff;'),
+  X('.bdgj4-mdet', 'margin:8px 0 0;padding:12px 0;border:0;border-top:1px solid var(--bd-line);border-radius:0;background:none;'),
   X('.bdgj4-dl', 'display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin:12px 0 0;'),
   X('.bdgj4-dl > span', 'padding:8px 0;border-bottom:1px solid var(--bd-line);'),
   X('.bdgj4-dl > span:nth-child(odd)', 'color:var(--bd-mute);'),
@@ -582,8 +584,8 @@ var CSS = [
   // 2천만 막대
   X('.bdgj4-gauge', 'margin:14px 0 0;'),
   X('.bdgj4-gauge-t', 'font-size:16px;font-weight:700;'),
-  X('.bdgj4-gauge-b', 'height:14px;margin:6px 0 0;background:#DDE4EE;border-radius:7px;overflow:hidden;'),
-  X('.bdgj4-gauge-b i', 'display:block;height:100%;background:#1F5FBF;border-radius:7px;'),
+  X('.bdgj4-gauge-b', 'height:14px;margin:6px 0 0;background:var(--bd-track);border-radius:4px;overflow:hidden;'),
+  X('.bdgj4-gauge-b i', 'display:block;height:100%;background:var(--bd-blue);border-radius:4px;'),
   // 섹터 막대
   X('.bdgj4-bar', 'margin:12px 0 0;'),
   X('.bdgj4-bar-t', 'display:flex;justify-content:space-between;gap:8px;'),
@@ -591,7 +593,7 @@ var CSS = [
   X('.bdgj4-bar-b', 'height:12px;margin-top:4px;background:var(--bd-track);border-radius:0 2px 2px 0;overflow:hidden;'),
   X('.bdgj4-bar-b i', 'display:block;height:100%;background:var(--bd-blue);border-radius:0 2px 2px 0;'),
   // 표·안내·아래 띠
-  X('.bdgj4-tblwrap', 'overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:0;border-radius:12px;margin:8px 0 0;'),
+  X('.bdgj4-tblwrap', 'overflow-x:auto;-webkit-overflow-scrolling:touch;background:none;border:0;border-top:1px solid var(--bd-line);border-radius:0;margin:8px 0 0;'),
   X('.bdgj4-tblwrap table', 'border-collapse:collapse;min-width:560px;width:100%;font-size:16px;'),
   X('.bdgj4-tblwrap small,.bdgj4-tblwrap td *,.bdgj4-tblwrap th *', 'font-size:16px;'),
   X('.bdgj4-tblwrap th', 'font-weight:700;color:var(--bd-mute);white-space:nowrap;'),
@@ -601,8 +603,8 @@ var CSS = [
   X('.bdgj4-ytbl th:first-child,.bdgj4-ytbl td:first-child', 'min-width:0;'),
   X('.bdgj4-foot', 'margin:40px 0 0;padding-top:14px;border-top:1px solid var(--bd-line);font-size:16px;color:var(--bd-mute);'),
   X('.bdgj4-foot p', 'margin:0 0 4px;'),
-  X('.bdgj4-band', 'position:sticky;bottom:8px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 0;padding:8px 8px 8px 16px;border-radius:14px;background:#0D1220;color:#fff;font-weight:500;box-shadow:0 8px 20px -8px rgba(13,18,32,.5);'),
-  X('.bdgj4-band-a', 'white-space:nowrap;display:block;font:900 18px/1.3 var(--bd-num);color:#F5C542;font-variant-numeric:tabular-nums;'),
+  X('.bdgj4-band', 'position:sticky;bottom:8px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 0;padding:8px 8px 8px 16px;border-radius:8px;background:#0D1220;color:#fff;font-weight:500;box-shadow:0 8px 20px -8px rgba(13,18,32,.5);'),
+  X('.bdgj4-band-a', 'white-space:nowrap;display:block;font:700 18px/1.3 var(--bd-num);color:#F5C542;font-variant-numeric:tabular-nums;'),
   X('.bdgj4-band .bdgj4-btn', 'background:#fff;color:#0D1220;box-shadow:none;white-space:nowrap;'),
   // w2 (상자 폭 600 이상 · 글 안): 첫 칸 두 줄기 (왼쪽 입력 5 : 오른쪽 카드 6) · 칩 6개 · 재투자 칸 2칸·2×2
   R + '.' + W2 + '{padding:28px 24px 20px;}',
@@ -611,12 +613,12 @@ var CSS = [
   XW(W2, '.bdgj4-cell', 'min-height:124px;'),
   XW(W2, '.bdgj4-sm-row,.bdgj4-dform', 'display:flex;gap:12px;'), XW(W2, '.bdgj4-sm-row > *,.bdgj4-dform > *', 'flex:1 1 0;min-width:0;'),
   XW(W2, '.bdgj4-pick', 'flex-wrap:wrap;gap:6px;overflow:visible;'), XW(W2, '.bdgj4-pick .bdgj4-chip', 'padding:0 12px;'),
-  XW(W2, '.bdgj4-pick .bdgj4-p6', 'display:inline-flex;'), XW(W2, '.bdgj4-pick .bdgj4-pmore', 'display:inline-flex;'),
+  XW(W2, '.bdgj4-pick .bdgj4-pmore', 'display:inline-flex;'), // 11/23 162방: 칩 6 → 4 + 더 보기(승자 첫 화면 누르는 것 8~10개)
   XW(W2, '.bdgj4-dres', 'grid-template-columns:repeat(2,minmax(0,1fr));'),
   // w3 (상자 폭 1000 이상 · 사이트 PC): 큰 숫자 64까지 · 재투자 왼쪽 입력·오른쪽 결과 · 밑은 두 줄기(왼쪽 종목 고르기 11 : 오른쪽 담은 종목·달력·섹터 9)
   R + '.' + W3 + '{padding:32px 32px 24px;}',
   XW(W3, '.bdgj4-top', 'column-gap:36px;'),
-  XW(W3, '.bdgj4-card-v', 'font-size:clamp(40px,13cqi,64px);'),
+  XW(W3, '.bdgj4-card-v', 'font-size:clamp(30px,9cqi,40px);'),
   XW(W3, '.bdgj4-dwrap', 'display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;align-items:start;'),
   XW(W3, '.bdgj4-dform', 'display:block;'),
   XW(W3, '.bdgj4-cols', 'display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);column-gap:32px;align-items:start;'),
@@ -809,7 +811,7 @@ function start(){
   root.setAttribute('data-bdgj4-init', '1');
   if (!/(^| )bdgj4-root( |$)/.test(root.className)) { root.className = (root.className + ' bdgj4-root').replace(/^ /, ''); }
   if (!document.getElementById('bdgj4-style')) { var st = document.createElement('style'); st.id = 'bdgj4-style'; st.appendChild(document.createTextNode(CSS)); (document.head || document.documentElement).appendChild(st); }
-  if (!document.getElementById('bdgj4-font')) { var fl = document.createElement('link'); fl.id = 'bdgj4-font'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&display=swap&text=' + encodeURIComponent(FONT_TXT); (document.head || document.documentElement).appendChild(fl); }
+  if (root.getAttribute('data-site') && !document.getElementById('bdgj4-font')) { var fl = document.createElement('link'); fl.id = 'bdgj4-font'; fl.rel = 'stylesheet'; fl.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'; /* 11/23 162방 디자인: Noto 900 숫자만 → Pretendard 하나(SIL OFL) */ (document.head || document.documentElement).appendChild(fl); }
   root.removeAttribute('style');
   if (!fromLink()) { loadState(); }
   rebuildCustoms(); cleanBasket();
@@ -883,7 +885,7 @@ function build(){
   var br = add(act, h('div', 'bdgj4-btns'));
   E.bAdd = btn('bdgj4-pri bdgj4-add', '담기', addQuick); add(br, E.bAdd);
   add(br, btn('', '링크 복사', function(){ copyLink(E.cpMsg); }));
-  E.bDet = btn('', '자세히(세전, 한 번 받을 때)', function(){ var open = E.det.style.display === 'none'; E.det.style.display = open ? '' : 'none'; E.bDet.setAttribute('aria-expanded', open ? 'true' : 'false'); }); E.bDet.setAttribute('aria-expanded', 'false'); add(br, E.bDet);
+  E.bDet = btn('', '세전 금액·한 번에 받는 돈 보기', function(){ var open = E.det.style.display === 'none'; E.det.style.display = open ? '' : 'none'; E.bDet.setAttribute('aria-expanded', open ? 'true' : 'false'); }); E.bDet.setAttribute('aria-expanded', 'false'); add(br, E.bDet);
   add(act, h('div', 'bdgj4-hint', '담으면 1~12월 내 배당 달력에 들어가요.'));
   E.addMsg = add(act, h('div', 'bdgj4-hint'));
   E.cpMsg = add(act, h('div', ''));
@@ -977,9 +979,9 @@ function build(){
   var dc = add(s5, h('details', 'bdgj4-box')); add(dc, h('summary', '', '내 종목 직접 넣기'));
   var lc1 = add(dc, h('label', 'bdgj4-lab', '이름')); lc1.setAttribute('for', 'bdgj4-cn'); lc1.style.marginTop = '0';
   E.cn = add(dc, h('input', 'bdgj4-inp bdgj4-sm')); E.cn.id = 'bdgj4-cn'; E.cn.type = 'text';
-  var lc2 = add(dc, h('label', 'bdgj4-lab', '1년 배당률(세전, %)')); lc2.setAttribute('for', 'bdgj4-cr');
+  var lc2 = add(dc, h('label', 'bdgj4-lab', '세전 1년 배당률(%)')); lc2.setAttribute('for', 'bdgj4-cr');
   E.cr = add(dc, h('input', 'bdgj4-inp bdgj4-sm')); E.cr.id = 'bdgj4-cr'; E.cr.type = 'text'; E.cr.setAttribute('inputmode', 'decimal'); E.cr.setAttribute('placeholder', '예: 4.5');
-  add(dc, h('div', 'bdgj4-lab', '국내 / 미국(하나를 골라 주세요)')); E.cmk = null;
+  add(dc, h('div', 'bdgj4-lab', '국내 종목인지 미국 종목인지 골라 주세요')); E.cmk = null;
   E.cmkChips = add(dc, h('div', 'bdgj4-chips bdgj4-seg'));
   add(dc, h('div', 'bdgj4-lab', '돈이 들어오는 달(여러 개)'));
   E.cmoChips = add(dc, h('div', 'bdgj4-chips')); E.cmo = {};
@@ -1303,7 +1305,7 @@ function renderDripOut(){
   E.dWarn.innerHTML = ''; E.dRes.innerHTML = ''; E.dTbl.innerHTML = ''; E.dNote.textContent = '';
   if (hasVol(it)) { add(E.dWarn, h('div', 'bdgj4-warn', DRIP_WARN_VOL)); }
   var pgBlank = S.d.pg === null, rr = dripR(it);
-  E.dTtl.textContent = Y + '년째(배당 증가 ' + (S.d.g || 0) + '% · 주가 변화 ' + (pgBlank ? 0 : S.d.pg) + '% 가정)';
+  E.dTtl.textContent = Y + '년째 · 배당 증가 ' + (S.d.g || 0) + '%, 주가 변화 ' + (pgBlank ? 0 : S.d.pg) + '%로 가정';
   E.dYr.style.display = 'none';
   if (!(q.V0 > 0)) { add(E.dRes, h('div', 'bdgj4-hint', '위에서 금액을 넣으면 계산해요.')); return; }
   if (rr >= 20) { E.dTtl.textContent = ''; add(E.dRes, h('div', 'bdgj4-warn', DRIP_NEED_PG)); return; }
@@ -1319,7 +1321,7 @@ function renderDripOut(){
   cell('배당을 다시 사면: 그해 한 달 평균(세후)', fmtWon(la.div / 12));
   cell('현금으로 받으면: 그해 한 달 평균(세후)', fmtWon(lb.div / 12));
   cell(Y + '년 동안 받은 배당(세후)', fmtWon(a.cum));
-  cell(Y + '년 뒤 평가금액(주가 가정대로)', fmtWon(la.val));
+  cell(Y + '년 뒤 평가금액', fmtWon(la.val));
   E.dNote.textContent = '넣은 돈 합계 ' + fmtWon(a.paid) + ' · 받은 배당과 평가금액은 배당을 다시 산 경우예요. 현금으로 받으면 ' + Y + '년 동안 받은 배당(세후)은 ' + fmtWon(b.cum) + '이에요.';
   setM(E.dNote, E.dNote.textContent);
   E.dYr.style.display = '';
@@ -1399,7 +1401,7 @@ function renderList(){
   var list = sortList(C.filter(listItems(), f));
   E.count.textContent = '종목 ' + list.length + '개';
   var rg = dateRange();
-  E.rdNote.textContent = rg ? '배당률은 종목마다 이 블로그가 종목 글(리뷰)을 쓴 날 값이에요(' + rg + ', 같은 날 값 아님).' : '';
+  E.rdNote.textContent = rg ? '배당률은 종목마다 리뷰 글을 쓴 날의 값이에요. 그래서 기준일이 ' + rg + '로 서로 달라요.' : '';
   E.list.innerHTML = ''; E.more.innerHTML = '';
   if (!list.length) { add(E.list, h('div', 'bdgj4-hint', '조건에 맞는 종목이 없어요. 고른 조건을 줄여 보세요.')); return; }
   list.slice(0, S.shown).forEach(function(it, ix){
@@ -1424,14 +1426,14 @@ function detailOf(it){
   function line(a, b){ var kv = add(d, h('div', 'bdgj4-kv')); add(kv, h('span', '', a)); add(kv, h('span', '', b)); }
   line('주기', cyText(it));
   line('지급 달', monthDates(it));
-  if (it.la !== null && it.la !== undefined) { add(d, h('div', '', '최근 배당금(주식 1주에 ' + (it.cur === 'USD' ? it.la + '달러' : fmtWon(it.la)) + ')')); } else { miss = true; }
-  if (it.lx) { line('배당락일(이날 전에 사야 받아요)', md(it.lx)); } else { miss = true; }
+  if (it.la !== null && it.la !== undefined) { line('최근 배당금', '1주에 ' + (it.cur === 'USD' ? it.la + '달러' : fmtWon(it.la))); } else { miss = true; }
+  if (it.lx) { line('배당락일 · 이 날 전에 사야 받음', md(it.lx)); } else { miss = true; }
   if (it.lp) { line('지급일', md(it.lp) + (it.lpPlan ? ' 예정' : '')); } else { miss = true; }
   line('배당률', it.r + '%' + (it.rd ? '(' + md(it.rd) + ' 기준)' : ''));
   if (it.rh) { line('계산 방식', rhText(it.rh)); }
   line('세금', (TAXP[it.tx] || '15.4%') + ' 뗀 값');
-  (it.fl || []).forEach(function(x){ if (FLN[x]) { add(d, h('div', '', '주의 : ' + FLN[x] + '.')); } });
-  if (it.weq) { add(d, h('div', '', '주의 : ' + WEQ_TXT)); }
+  (it.fl || []).forEach(function(x){ if (FLN[x]) { add(d, h('div', '', '주의: ' + FLN[x] + '.')); } });
+  if (it.weq) { add(d, h('div', '', '주의: ' + WEQ_TXT)); }
   if (miss && u) { add(d, h('div', '', '빈 칸은 리뷰 글에서 확인해 주세요.')); }
   var bt = add(d, h('div', 'bdgj4-btns'));
   if (u) { var a = h('a', 'bdgj4-btn bdgj4-xs', '리뷰 글 보기'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'none'; a.style.display = 'inline-flex'; a.style.alignItems = 'center'; bt.appendChild(a); }
@@ -1503,7 +1505,7 @@ function renderGoalBasket(){
   if (!bk.length) { E.g2Res.textContent = ''; return; }
   if (!t) { E.g2Res.textContent = '목표 금액을 넣으면 지금 담은 비율 그대로 필요한 총 금액이 나와요.'; return; }
   var g = C.goal(bk, allItems(), fxNow(), t);
-  setM(E.g2Res, g > 0 ? '지금 담은 비율 그대로면 총 약 ' + fmtWon(g) + '이 필요해요(1만원 단위로 올림).' : '계산할 수 없어요. 금액이나 주 수를 확인해 주세요.');
+  setM(E.g2Res, g > 0 ? '지금 담은 비율 그대로면 총 약 ' + fmtWon(g) + '이 필요해요. 1만원 단위로 올린 값이에요.' : '계산할 수 없어요. 금액이나 주 수를 확인해 주세요.');
 }
 function addExample(){
   EX_KEYS.forEach(function(k){ if (itemOf(k) && inBasket(k) < 0) { S.basket.push({ key: k, mode: 'amt', v: DEF_AMT }); } });
@@ -1518,7 +1520,7 @@ function addCustom(){
   var nm = E.cn.value.replace(/^\s+|\s+$/g, ''), r = parseFloat(String(E.cr.value).replace(/[^0-9.]/g, '')), mo = [], i;
   for (i = 1; i <= 12; i++) { if (E.cmo[i]) { mo.push(i); } }
   var msg = '';
-  if (!nm) { msg = '이름을 넣어 주세요.'; } else if (!(r > 0 && r <= 1000)) { msg = '1년 배당률(세전, %)을 숫자로 넣어 주세요.'; } else if (!E.cmk) { msg = '국내인지 미국인지 골라 주세요.'; } else if (!mo.length) { msg = '돈이 들어오는 달을 하나 이상 골라 주세요.'; }
+  if (!nm) { msg = '이름을 넣어 주세요.'; } else if (!(r > 0 && r <= 1000)) { msg = '세전 1년 배당률(%)을 숫자로 넣어 주세요.'; } else if (!E.cmk) { msg = '국내인지 미국인지 골라 주세요.'; } else if (!mo.length) { msg = '돈이 들어오는 달을 하나 이상 골라 주세요.'; }
   if (msg) { E.cMsg.textContent = msg; E.cMsg.style.display = ''; return; }
   E.cMsg.style.display = 'none';
   var n = 1; S.customs.forEach(function(c){ var x = Number(String(c.key).replace(/^c/, '')); if (x >= n) { n = x + 1; } });
@@ -1566,9 +1568,9 @@ function renderCalendar(){
   var maxM = -1, minM = -1, i;
   for (i = 0; i < 12; i++) { if (cal[i].list.length) { if (maxM < 0 || cal[i].post > cal[maxM].post) { maxM = i; } if (minM < 0 || cal[i].post < cal[minM].post) { minM = i; } } }
   function row(a, b){ add(E.sum, h('span', '', a)); setM(add(E.sum, h('span', '')), b); }
-  row('1년 세전', fmtWon(s.preY)); row('세금(뗀 돈)', fmtWon(s.preY - s.postY)); row('1년 세후', fmtWon(s.postY)); row('한 달 평균(세후)', fmtWon(s.postY / 12));
+  row('1년 세전', fmtWon(s.preY)); row('뗀 세금', fmtWon(s.preY - s.postY)); row('1년 세후', fmtWon(s.postY)); row('한 달 평균(세후)', fmtWon(s.postY / 12));
   row('가장 많은 달', maxM >= 0 ? (maxM + 1) + '월 ' + fmtWon(cal[maxM].post) : '-');
-  row('가장 적은 달(들어오는 달 가운데)', minM >= 0 ? (minM + 1) + '월 ' + fmtWon(cal[minM].post) : '-');
+  row('가장 적은 달 · 배당 들어오는 달 중', minM >= 0 ? (minM + 1) + '월 ' + fmtWon(cal[minM].post) : '-');
   var emp = 0; for (i = 0; i < 12; i++) { if (!cal[i].list.length) { emp++; } }
   row('배당이 없는 달', emp + '개월');
   renderGauge(s.preY);
