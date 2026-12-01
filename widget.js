@@ -510,7 +510,8 @@ var CSS = [
   X('.bdgj4-pick', 'display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;'), // 11/18 144방: 블로그 글 안 폰 폭 310px(실측)에서 칩이 잘려 줄바꿈으로
   X('.bdgj4-pick .bdgj4-chip', 'flex:none;display:inline-flex;align-items:center;gap:5px;padding:0 9px;white-space:nowrap;'),
   X('.bdgj4-pick .bdgj4-p6,.bdgj4-pick .bdgj4-pmore', 'display:none;'),
-  X('.bdgj4-pick .bdgj4-dot', 'display:none;'), // 11/23 162방: 승자 칩 = 글자만(B) · 등급색은 결과 카드 띠·이름표에만
+  X('.bdgj4-pick .bdgj4-dot', 'display:none;'),
+  X('.bdgj4-pick .bdgj4-pklab', 'flex:0 0 100%;font-size:16px;font-weight:700;color:var(--bd-mute);margin:2px 0 0;'), // 12/1 212방 최근 본 종목 이름표 // 11/23 162방: 승자 칩 = 글자만(B) · 등급색은 결과 카드 띠·이름표에만
   X('.bdgj4-dot', 'display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(13,18,32,.25);vertical-align:middle;'),
   // 붙은 조각 (둘·셋 중 하나 고르기)
   X('.bdgj4-seg', 'display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border-radius:8px;background:var(--bd-track);max-width:100%;'),
@@ -726,7 +727,7 @@ function monthDates(it){
 
 // ---------- 상태 ----------
 // mode = 'amt'(투자금) · 'sh'(주 수) · 'goal'(목표 월배당) · fx = 바꾼 환율(기기에 저장 X · 링크에만) · d = 재투자 입력(pg·r = null이면 빈칸)
-function freshS(){ return { sel: 'SCHD', mode: 'amt', amt: DEF_AMT, sh: DEF_SH, gl: DEF_GOAL, minR: 0, basket: [], customs: [], cyOn: {}, mkOn: {}, scOn: {}, q: '', sort: 'pop', shown: 20, open: null, month: -1, fx: null, d: { M: 0, Y: 10, g: 0, pg: null, r: null }, fromLink: false }; }
+function freshS(){ return { sel: 'SCHD', mode: 'amt', amt: DEF_AMT, sh: DEF_SH, gl: DEF_GOAL, minR: 0, basket: [], customs: [], cyOn: {}, mkOn: {}, scOn: {}, q: '', sort: 'pop', shown: 20, open: null, month: -1, fx: null, d: { M: 0, Y: 10, g: 0, pg: null, r: null }, fromLink: false, rc: [] }; }
 var S = freshS();
 var customItems = [];
 function okCustom(c){ return c && c.key && !/^o_/.test(String(c.key)) && c.nm && c.r > 0 && Array.isArray(c.mo) && c.mo.length; }
@@ -751,12 +752,13 @@ function loadState(){
     if (Array.isArray(o.c)) { S.customs = o.c.filter(okCustom); }
     if (Array.isArray(o.b)) { S.basket = o.b.filter(okRow).map(function(b){ return { key: String(b.key), mode: b.mode, v: Number(b.v) }; }); }
     if (o.d) { setDrip(o.d); }
+    if (Array.isArray(o.r)) { S.rc = o.r.filter(function(k){ return typeof k === 'string'; }).slice(0, 6); } else if (typeof o.s === 'string') { S.rc = [o.s]; } // 12/1 212방 최근 본 종목(공장장 원문 12/1 22:40)
   } catch (e) {}
 }
 // 링크로 연 동안(S.fromLink)은 저장하지 않음 = 내 저장 값을 안 덮어씀
 function saveState(){
   if (S.fromLink) { return; }
-  try { window.localStorage.setItem(STORE, JSON.stringify({ s: S.sel, m: S.mode, a: S.amt, h: S.sh, g: S.gl, c: S.customs, b: S.basket, d: S.d })); } catch (e) {}
+  try { window.localStorage.setItem(STORE, JSON.stringify({ s: S.sel, m: S.mode, a: S.amt, h: S.sh, g: S.gl, c: S.customs, b: S.basket, d: S.d, r: S.rc })); } catch (e) {}
 }
 function clearState(){ try { window.localStorage.removeItem(STORE); } catch (e) {} }
 function fromLink(){
@@ -1072,7 +1074,9 @@ function renderBase(){
 // 맨 위 빠른 칩 (폰 4개 · 넓은 화면 6개 + '더 보기' = 아래 목록으로)
 function renderPick(){
   E.pick.innerHTML = '';
-  POP.forEach(function(k, i){
+  var rc = S.rc.filter(function(k){ return !!itemOf(k); }), keys = rc.length ? rc : POP; // 12/1 212방: 검색칸 밑 = 최근 본 종목 · 기록 없는 첫 손님 = 많이 찾는 종목
+  add(E.pick, h('div', 'bdgj4-pklab', rc.length ? '최근 본 종목' : '많이 찾는 종목'));
+  keys.forEach(function(k, i){
     var it = itemOf(k); if (!it) { return; }
     var c = chip('', S.sel === k, function(){ pickItem(it); });
     if (i >= 4) { c.className += ' bdgj4-p6'; }
@@ -1137,7 +1141,7 @@ function renderFx(it, force){
 }
 
 function pickItem(it){
-  S.sel = it.tk; S.d.r = null; E.dr.value = ''; saveState(); E.sug.style.display = 'none'; E.q1.value = it.nm;
+  S.sel = it.tk; S.rc = [it.tk].concat(S.rc.filter(function(k){ return k !== it.tk; })).slice(0, 6); S.d.r = null; E.dr.value = ''; saveState(); E.sug.style.display = 'none'; E.q1.value = it.nm;
   renderPick(); renderQuick();
   E.cards.classList.remove('bdgj4-go'); void E.cards.offsetWidth; E.cards.classList.add('bdgj4-go');
 }
