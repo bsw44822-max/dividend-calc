@@ -683,7 +683,8 @@ function monthsText(it){
     for (i = 1; i <= 12; i++) { if (it.mo.indexOf(i) < 0) { miss = i; break; } }
     if (it.w && it.times > it.mo.length) {
       it.w.forEach(function(v){ if (v > 0 && v < mn) { mn = v; } });
-      it.w.forEach(function(v, k){ if (v > 1.5 * mn) { dbl.push((k + 1) + '월'); } });
+      it.w.forEach(function(v, k){ if (v > 1.5 * mn) { dbl.push([v, k + 1]); } });
+      dbl = dbl.sort(function(a, b){ return b[0] - a[0]; }).slice(0, it.times - it.mo.length).map(function(x){ return x[1]; }).sort(function(a, b){ return a - b; }).map(function(m){ return m + '월'; });
       if (dbl.length) { t = '(' + dbl.join(', ') + ' 두 번)'; }
     }
     return miss + '월만 빼고 매달' + t;
